@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Log In</title>
+    <link rel="stylesheet" href="../static/app.css">
+</head>
+<style>
+    #login_div{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 400px;
+        /*height: 200px;*/
+        margin: auto;
+        border: 2px solid black;
+        border-radius: 3px;
+        padding: 20px;
+    }
+    #login_btn{
+        width: 170px;
+        height: 30px;
+        color: white;
+        background: #14233b;
+    }
+    #login_btn:hover{
+        width: 170px;
+        color: white;
+        background: #0b7a5c;
+        cursor: pointer;
+    }
+    #login_btn:active{
+        width: 170px;
+        color: white;
+        background: #14233b;
+    }
+</style>
+<body>
+    <div id="login_div">
+        <label>Log In</label>
+        <form>
+            <label for="username_input">Username: </label>
+            <br>
+            <input type="text" id="username_input" required>
+        </form>
+        <form>
+            <label for="password_input">Password: </label>
+            <br>
+            <input type="password" id="password_input" required>
+        </form>
+        <p>Don't have an account? <span><a href="">Sign Up</a></span></p>
+        <button id="login_btn" type="submit">Log In</button>
+    </div>
+</body>
+</html>

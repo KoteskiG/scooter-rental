@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="../static/app.css">
+</head>
+<style>
+    #signup_div{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 500px;
+        /*height: 250px;*/
+        margin: auto;
+        border: 2px solid black;
+        border-radius: 3px;
+        padding: 20px;
+    }
+    #signup_btn{
+        width: 170px;
+        height: 30px;
+        color: white;
+        background: #14233b;
+    }
+    #signup_btn:hover{
+        width: 170px;
+        color: white;
+        background: #0b7a5c;
+        cursor: pointer;
+    }
+    #signup_btn:active{
+        width: 170px;
+        color: white;
+        background: #14233b;
+    }
+    #name_div{
+        display: flex;
+        width: 330px;
+        justify-content: space-evenly;
+    }
+</style>
+<body>
+<div id="signup_div">
+    <label>Sign Up</label>
+    <div id="name_div">
+        <form>
+            <label for="name_input">First Name: </label>
+            <br>
+            <input style="width: 100px" type="text" id="name_input" required>
+        </form>
+        <form>
+            <label for="surname_input">Last Name: </label>
+            <br>
+            <input style="width: 100px" type="text" id="surname_input" required>
+        </form>
+        <form>
+            <label for="age_input">Age: </label>
+            <br>
+            <input style="width: 100px" type="number" id="age_input" required>
+        </form>
+    </div>
+    <form>
+        <label for="username_input">E-Mail: </label>
+        <br>
+        <input type="text" id="username_input" required>
+    </form>
+    <form>
+        <label for="password_input">Password: </label>
+        <br>
+        <input type="password" id="password_input" required>
+    </form>
+    <form>
+        <label for="confirm_input">Confirm Password: </label>
+        <br>
+        <input type="password" id="confirm_input" required>
+    </form>
+    <br>
+    <button id="signup_btn" type="submit">Sign Up</button>
+</div>
+</body>
+</html>
