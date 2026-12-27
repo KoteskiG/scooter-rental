@@ -1,0 +1,15 @@
+:root { --ink:#14233b; --go:#0b7a5c; --paper:#fff; }
+* { box-sizing:border-box; }
+html, body, #map { height:100%; margin:0; }
+body { font-family:system-ui, sans-serif; color:var(--ink); }
+[hidden] { display:none !important; }
+#status, #card { position:fixed; z-index:1000; background:var(--paper); box-shadow:0 4px 20px #0003; }
+#city { position:fixed; z-index:1000; top:12px; left:50%; transform:translateX(-50%); min-height:44px; padding:0 20px; font:600 1rem system-ui; color:var(--ink); background:var(--paper); border:0; border-radius:22px; box-shadow:0 4px 20px #0003; }
+#status { top:68px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; margin:0; padding:10px 16px; border-radius:8px; }
+#card { left:0; right:0; bottom:0; padding:20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; }
+#card h1 { margin:0; font-size:1.5rem; }
+#close { position:absolute; top:8px; right:8px; width:44px; height:44px; border:0; background:none; font-size:1.6rem; }
+.actions { display:flex; gap:12px; }
+.actions a, .actions button { font:inherit; background:none; cursor:pointer; flex:1; padding:14px; text-align:center; border:2px solid var(--go); border-radius:12px; color:var(--go); font-weight:600; text-decoration:none; }
+.actions a.primary { background:var(--go); color:var(--paper); }
+@media (min-width:700px) { #card { left:24px; right:auto; bottom:32px; width:340px; border-radius:16px; } }
