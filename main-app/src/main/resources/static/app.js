@@ -92,16 +92,22 @@ $('directions').onclick = async () => {
   }
 };
 
+function goToMe() {
+  if (!me) return notify('Allow location access to see where you are.');
+  const here = me.getLatLng();
+  const [city, center] = Object.entries(centers)
+    .sort((a, b) => here.distanceTo(a[1]) - here.distanceTo(b[1]))[0];
+  if (city !== $('city').value && here.distanceTo(center) < 20000) selectCity(city);
+  map.setView(here, 16);
+}
+
+$('recenter').onclick = goToMe;
+
 navigator.geolocation?.watchPosition(({ coords }) => {
   const here = L.latLng(coords.latitude, coords.longitude);
   if (me) return me.setLatLng(here);
   me = dot(here, '#1a63d8', 9).bindTooltip('You').addTo(map);
-  if (cityChosen) return;
-  const [city, center] = Object.entries(centers)
-    .sort((a, b) => here.distanceTo(a[1]) - here.distanceTo(b[1]))[0];
-  if (here.distanceTo(center) > 20000) return;
-  if (city !== $('city').value) selectCity(city);
-  map.setView(here, 16);
+  if (!cityChosen) goToMe();
 }, () => notify('Allow location access to see where you are.'), { enableHighAccuracy: true });
 
 load();

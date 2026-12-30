@@ -1,55 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Log In</title>
-    <link rel="stylesheet" href="../static/app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+  <link rel="stylesheet" href="/auth.css">
 </head>
-<style>
-    #login_div{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 400px;
-        /*height: 200px;*/
-        margin: auto;
-        border: 2px solid black;
-        border-radius: 3px;
-        padding: 20px;
-    }
-    #login_btn{
-        width: 170px;
-        height: 30px;
-        color: white;
-        background: #14233b;
-    }
-    #login_btn:hover{
-        width: 170px;
-        color: white;
-        background: #0b7a5c;
-        cursor: pointer;
-    }
-    #login_btn:active{
-        width: 170px;
-        color: white;
-        background: #14233b;
-    }
-</style>
 <body>
-    <div id="login_div">
-        <label>Log In</label>
-        <form>
-            <label for="username_input">Username: </label>
-            <br>
-            <input type="text" id="username_input" required>
-        </form>
-        <form>
-            <label for="password_input">Password: </label>
-            <br>
-            <input type="password" id="password_input" required>
-        </form>
-        <p>Don't have an account? <span><a href="">Sign Up</a></span></p>
-        <button id="login_btn" type="submit">Log In</button>
-    </div>
+  <main>
+    <h1>Log in</h1>
+    <p th:if="${param.error}" class="error">Wrong email or password.</p>
+    <p th:if="${param.registered}">Account created. You can log in now.</p>
+    <form th:action="@{/login}" method="post">
+      <label>Email <input type="email" name="username" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <button>Log in</button>
+    </form>
+    <p>Don't have an account? <a href="/signup">Sign up</a></p>
+    <a href="/">Back to the map</a>
+  </main>
 </body>
 </html>

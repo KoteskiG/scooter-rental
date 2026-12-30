@@ -16,6 +16,15 @@
     <option value="BITOLA">Bitola</option>
   </select>
   <main id="map"></main>
+  <a th:if="${username == null}" id="login" class="corner" href="/login">Log in</a>
+  <details th:if="${username != null}" id="account">
+    <summary class="corner" aria-label="Account" th:text="${#strings.toUpperCase(#strings.substring(username, 0, 1))}"></summary>
+    <div>
+      <p th:text="${username}"></p>
+      <form th:action="@{/logout}" method="post"><button>Log out</button></form>
+    </div>
+  </details>
+  <button id="recenter" class="corner" aria-label="Go to my location">◎</button>
   <p id="status" role="status" hidden></p>
   <section id="card" aria-live="polite" hidden>
     <button id="close" aria-label="Close">×</button>

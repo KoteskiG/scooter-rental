@@ -1,82 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Sign Up</title>
-    <link rel="stylesheet" href="../static/app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up</title>
+  <link rel="stylesheet" href="/auth.css">
 </head>
-<style>
-    #signup_div{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 500px;
-        /*height: 250px;*/
-        margin: auto;
-        border: 2px solid black;
-        border-radius: 3px;
-        padding: 20px;
-    }
-    #signup_btn{
-        width: 170px;
-        height: 30px;
-        color: white;
-        background: #14233b;
-    }
-    #signup_btn:hover{
-        width: 170px;
-        color: white;
-        background: #0b7a5c;
-        cursor: pointer;
-    }
-    #signup_btn:active{
-        width: 170px;
-        color: white;
-        background: #14233b;
-    }
-    #name_div{
-        display: flex;
-        width: 330px;
-        justify-content: space-evenly;
-    }
-</style>
 <body>
-<div id="signup_div">
-    <label>Sign Up</label>
-    <div id="name_div">
-        <form>
-            <label for="name_input">First Name: </label>
-            <br>
-            <input style="width: 100px" type="text" id="name_input" required>
-        </form>
-        <form>
-            <label for="surname_input">Last Name: </label>
-            <br>
-            <input style="width: 100px" type="text" id="surname_input" required>
-        </form>
-        <form>
-            <label for="age_input">Age: </label>
-            <br>
-            <input style="width: 100px" type="number" id="age_input" required>
-        </form>
-    </div>
-    <form>
-        <label for="username_input">E-Mail: </label>
-        <br>
-        <input type="text" id="username_input" required>
+  <main>
+    <h1>Sign up</h1>
+    <form th:action="@{/signup}" th:object="${form}" method="post">
+      <p class="error" th:errors="*{global}"></p>
+      <label>First name <input type="text" th:field="*{firstName}" minlength="2" maxlength="50" required></label>
+      <small class="error" th:errors="*{firstName}"></small>
+      <label>Last name <input type="text" th:field="*{lastName}" minlength="2" maxlength="50" required></label>
+      <small class="error" th:errors="*{lastName}"></small>
+      <label>Age <input type="number" th:field="*{age}" min="16" max="100" required></label>
+      <small class="error" th:errors="*{age}"></small>
+      <label>Email <input type="email" th:field="*{email}" maxlength="254" autocomplete="email" required></label>
+      <small class="error" th:errors="*{email}"></small>
+      <label>Password <input type="password" th:field="*{password}" minlength="8" maxlength="64" autocomplete="new-password" required></label>
+      <small class="error" th:errors="*{password}"></small>
+      <label>Confirm password <input type="password" th:field="*{confirm}" minlength="8" maxlength="64" autocomplete="new-password" required></label>
+      <small class="error" th:errors="*{confirm}"></small>
+      <button>Sign up</button>
     </form>
-    <form>
-        <label for="password_input">Password: </label>
-        <br>
-        <input type="password" id="password_input" required>
-    </form>
-    <form>
-        <label for="confirm_input">Confirm Password: </label>
-        <br>
-        <input type="password" id="confirm_input" required>
-    </form>
-    <br>
-    <button id="signup_btn" type="submit">Sign Up</button>
-</div>
+    <p>Already have an account? <a href="/login">Log in</a></p>
+    <a href="/">Back to the map</a>
+  </main>
 </body>
 </html>
